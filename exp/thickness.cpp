@@ -1,20 +1,16 @@
 // thickness.cpp -- single-form monomial-count reduction by GL(10,2) moves.
 //
-// This is a small reproducible version of the sparse-representative heuristic
-// used for the catalogue.  It is not a certificate of minimum thickness: it
-// only tries to find a GL-equivalent form with fewer monomials.
+// Greedy GL(10,2) transvections and short plateau walks reduce the monomial
+// count of one hardcoded form, following the catalogue construction.
 //
 // A natural extension is to replace the one-path greedy descent by a beam over
 // improving moves, as in the RM(2,10) searches used for "The Weight Distribution
-// of the Third-Order Reed--Muller Code of Length 2048".  That was not part of
-// the sparse-representative pass used to obtain the catalogue forms, so this
-// example intentionally keeps the approach described in "Classification of
-// Boolean Cubic Forms in Ten Variables".
-//
-// The program starts from the hardcoded dense form below.
+// of the Third-Order Reed--Muller Code of Length 2048". The catalogue forms
+// were obtained before that beam extension, so this file preserves the method
+// described in "Classification of Boolean Cubic Forms in Ten Variables".
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/thickness.cpp -o bin/thickness.exe
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/thickness.cpp -o bin/thickness
 
 #include "invariant.h"
 

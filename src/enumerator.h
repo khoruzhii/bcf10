@@ -1,6 +1,6 @@
 // enumerator.h
 //
-// Exact coset weight enumerator for RM(2,10) inside RM(3,10).
+// Coset weight enumerator for RM(2,10) inside RM(3,10).
 //
 // A cubic form is encoded as (lo, hi): two U64 words containing the 120
 // coefficients f_{ijk} (0 <= i < j < k < 10), packed in lexicographic order of

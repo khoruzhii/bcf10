@@ -15,7 +15,7 @@
 // order()
 //     returns the stabilizer order in the natural dimension.
 //
-// Single-header, C++20, self-contained.
+// Single-header C++20 implementation.
 
 #pragma once
 

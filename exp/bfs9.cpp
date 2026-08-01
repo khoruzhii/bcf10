@@ -15,7 +15,7 @@
 //   bfs9 --continue -r 5 resume and stop after layer 5
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/bfs9.cpp -o bin/bfs9.exe
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/bfs9.cpp -o bin/bfs9
 
 #include "CLI11.hpp"
 #include "cnpy.h"

@@ -1,12 +1,10 @@
-// stabilizer.cpp -- small example for src/stabilizer.h.
+// stabilizer.cpp -- stabilizer orders for selected BCF10 forms.
 //
-// Computes the natural dimension and stabilizer order of hardcoded BCF10
-// catalogue forms.  The stabilizer computation itself is entirely delegated to
-// src/stabilizer.h; the code here only parses monomial notation into the
-// packed (lo, hi) representation used by the public headers.
+// Parses monomial notation into the packed (lo, hi) representation and
+// delegates the stabilizer computation to src/stabilizer.h.
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/stabilizer.cpp -o bin/stabilizer.exe
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/stabilizer.cpp -o bin/stabilizer
 
 #include "invariant.h"
 #include "stabilizer.h"

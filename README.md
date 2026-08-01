@@ -3,23 +3,20 @@
 [![arXiv:2607.02365](https://img.shields.io/badge/arXiv-2607.02365-b31b1b.svg)](https://arxiv.org/abs/2607.02365)
 [![arXiv:2606.28473](https://img.shields.io/badge/arXiv-2606.28473-b31b1b.svg)](https://arxiv.org/abs/2606.28473)
 
-Supplementary C++20 code for the classification of Boolean cubic forms in ten
-variables and the Reed--Muller weight-distribution computation based on that
-classification.
+C++20 code accompanying the classification of Boolean cubic forms in ten
+variables and the resulting Reed--Muller weight-distribution computation.
 
-Core reusable code is in `src/`. Standalone reproduction and inspection
-programs are in `exp/`.
+Reusable code is in `src/`; experiments and inspection programs are in
+`exp/`.
 
 ## Reproducibility Examples for "Classification of Boolean Cubic Forms in Ten Variables"
 
-### Complete Invariant Test
+### Invariant Test
 
-`tests/test_invariant.cpp` is a small deterministic test and benchmark for
-`src/invariant.h`. It checks GL(10,2)-invariance on random forms in dimensions
-8, 9, and 10, checks the hardcoded 348 m=9 representatives, verifies that
-their invariant hashes are all distinct, quickly probes expressiveness on
-random m=10 forms by counting distinct hashes, and reports basic timing
-numbers for random forms.
+`tests/test_invariant.cpp` tests the invariant from Section *Complete
+Invariant*. It checks GL(10,2)-invariance on random forms in dimensions 8, 9,
+and 10, verifies distinct hashes for the 348 hardcoded m=9 representatives,
+counts distinct hashes in a random m=10 sample, and reports evaluation times.
 
 Compile and run:
 
@@ -31,29 +28,28 @@ bin/test_invariant
 Example output:
 
 ```text
-GL(10,2) invariance on hardcoded m=9  reps  : 64/64
-GL(10,2) invariance on random    m=8  forms : 64/64
-GL(10,2) invariance on random    m=9  forms : 64/64
-GL(10,2) invariance on random    m=10 forms : 64/64
-
-speed m=8 : 1000 random forms, 106 ms total, 0.106 ms/form,
-speed m=9 : 1000 random forms, 259 ms total, 0.259 ms/form,
-speed m=10: 1000 random forms, 501 ms total, 0.501 ms/form,
-
-all m=9 representatives : distinct hashes 348/348
+m=9 representatives: distinct hashes 348/348
+GL(10,2) invariance on hardcoded m=9 reps: 64/64
+GL(10,2) invariance on random m=8 forms: 64/64
+GL(10,2) invariance on random m=9 forms: 64/64
+GL(10,2) invariance on random m=10 forms: 64/64
+speed m=8: 1000 random forms, 43.832 ms total, 0.043832 ms/form, guard=f940afb07afdf670
+speed m=9: 1000 random forms, 109.236 ms total, 0.109236 ms/form, guard=532371b1257ac20a
+speed m=10: 1000 random forms, 205.022 ms total, 0.205022 ms/form, guard=cabe0440d2956814
 random m=10 orbit hashes: distinct 1000/1000 samples
+PASS
 ```
 
 ### Rank-Stratified BFS
 
-`exp/bfs9.cpp` is a complete rank-stratified BFS example for Boolean cubic
-forms in 9 variables. It starts from the unique rank-1 orbit `x0*x1*x2`,
+`exp/bfs9.cpp` implements the rank-stratified enumeration from Section
+*Enumeration by Alternating Rank* and Appendix *Catalog Construction and
+Residual Searches*. It starts from the unique rank-1 orbit `x0*x1*x2`,
 expands by adding rank-1 cubics, identifies orbits with `src/invariant.h`, and
 stops after finding all 348 nonzero m=9 orbits.
 
-`exp/bfs10.cpp` is the analogous m=10 code. It is included as a readable
-version of the catalog-construction principle; a direct full run is expected to
-be long and should be split for production use.
+`exp/bfs10.cpp` applies the same construction in m=10. A full run is long and
+should be partitioned across frontiers or machines.
 
 Compile from the repository root:
 
@@ -80,12 +76,11 @@ compared with Table 2 of the paper.
 
 ### Graph-Isomorphism Tests
 
-`exp/gi.cpp` compares selected catalog pairs using the orthogonality graph
-`G_f` and the colored incidence graph `B_f`. When GI hashes match, the program
-also constructs and checks an explicit graph isomorphism through canonical
-labels.
-
-This demonstrates the certification role of graph isomorphism: `G_f` or `B_f` alone are not complete in dimension 10, while the pair `(G_f, B_f)` is complete in m=10 invariant.
+`exp/gi.cpp` runs the comparisons from Appendix *Graph Isomorphism* on
+selected catalog pairs using the orthogonality graph `G_f` and the colored
+incidence graph `B_f`. When canonical hashes agree, it constructs and verifies
+a graph isomorphism. The selected pairs show that neither graph alone
+distinguishes every orbit.
 
 Compile and run:
 
@@ -109,9 +104,9 @@ Example output:
 
 ### Stabilizer Orders
 
-`exp/stabilizer.cpp` is a compact example around `src/stabilizer.h`. It parses
-selected catalog representatives, computes their natural dimension and
-stabilizer order, and prints a table together with the invariant hash.
+`exp/stabilizer.cpp` computes the natural dimension and stabilizer order
+defined in Section *Boolean Cubic Forms* for selected catalog representatives.
+It also prints the invariant hash used to identify each orbit.
 
 Compile and run:
 
@@ -134,13 +129,10 @@ Example output:
 
 ### Monomial-Count Reduction
 
-`exp/thickness.cpp` reproduces the GL(10,2) transvection heuristic used to make
-catalog representatives sparse. It starts from a hardcoded dense form, performs
-a greedy descent with short plateau walks, prints the reduced form, and prints
-the change of variables `y = A x`.
-
-This is a heuristic upper-bound procedure for the monomial count in an orbit,
-not a certificate of minimum thickness.
+`exp/thickness.cpp` follows Appendix *Monomial-Count Minimization*. It starts
+from a dense form, applies greedy GL(10,2) transvections with short plateau
+walks, and prints the reduced form and the change of variables `y = A x`. The
+resulting monomial count is an upper bound on the orbit thickness.
 
 Compile and run:
 
@@ -151,7 +143,180 @@ bin/thickness
 
 ## Reproducibility Examples for "The Weight Distribution of the Third-Order Reed--Muller Code of Length 2048"
 
-TBD.
+### Coset Weight Enumerator
+
+`src/enumerator.h` implements the quotient computation from Section *Coset
+Weight Enumerators*. The driver `exp/enumerator.cpp` applies it to
+
+```text
+f_32941 = 015+025+026+034+078+128+147+236
+        + 245+279+357+369+456+468+579+589,
+```
+
+one of the 179 catalog orbits attaining `d2=408`.
+
+Compile and run:
+
+```bash
+g++ -std=c++20 -O3 -DNDEBUG -I src -I third_party exp/enumerator.cpp -o bin/enumerator
+bin/enumerator
+```
+
+The table contains the symmetric half of the enumerator;
+`A_{1024-w}=A_w`. A single-thread run printed:
+
+```text
+Started enumerating f_32941(x)+RM(2,10).
+Computed in 150 seconds.
+
+w     A_w
+----  -----------------
+ 408  422912
+ 416  70232064
+ 424  2604958720
+ 432  47030280192
+ 440  554012571648
+ 448  4768913117184
+ 456  31322283489280
+ 464  159371486863360
+ 472  631035756813312
+ 480  1945497353705472
+ 488  4668779260701696
+ 496  8720584817655808
+ 504  12682704590524416
+ 512  14368257675255808
+```
+
+### Heuristic Upper Bounds
+
+`src/heuristic_ub_r2m10.h` implements the search from Section *Heuristic
+Upper Bounds*, which found RM(2,10) corrections of weight at most 408 for the
+BCF10 catalog. `src/heuristic_ub_r6m10.h` uses the cocubic moves from
+Appendix *Cocubic Upper-Bound Search* to find RM(6,10) corrections of weight at
+most 32. The driver `exp/heuristic_ub.cpp` runs both searches on two catalog
+forms and writes the corrections to `data/heuristic_ub/` as packed
+`uint64_t` words. RM2 files contain one word; RM6 files contain fourteen
+words.
+
+Compile and run:
+
+```bash
+g++ -std=c++20 -O3 -DNDEBUG -pthread -I src -I third_party exp/heuristic_ub.cpp -o bin/heuristic_ub
+bin/heuristic_ub
+```
+
+Example output:
+
+```text
+corrections written to data/heuristic_ub/
+
+form    RM2 ub  RM6 ub
+------  ------  ------
+f_1007     360      28
+f_3108     368      26
+```
+
+### Trace-Polynomial Scan
+
+`exp/trace_polynomials.cpp` reproduces the scan from Appendix *Trace
+Representations of the Extremal Forms*. It compares all `12*1023` cubic trace
+monomials and all `66*1023^2` trace binomials over
+`GF(2)[alpha]/(alpha^10+alpha^3+1)` with the 179 representatives in
+`data/representatives_408.txt`. No trace monomial is extremal; the binomial
+scan reaches one extremal orbit, represented by `Tr(omega*x^21+x^49)` with
+`omega=alpha^2+alpha^3+alpha^5+alpha^6+alpha^7`.
+
+Compile and run:
+
+```bash
+g++ -std=c++20 -O3 -DNDEBUG -pthread -I src -I third_party exp/trace_polynomials.cpp -o bin/trace_polynomials
+bin/trace_polynomials --threads 48
+```
+
+A 48-thread run printed:
+
+```text
+field                     GF(2)[alpha]/(alpha^10+alpha^3+1)
+
+family              candidates   extremal orbits  representations        time
+------------------  ----------  ----------------  ---------------  ----------
+trace monomials          12276                 0                0         11s
+trace binomials       69070914                 1             4092       1474s
+
+extremal orbit
+hash                      6aa820dde330ed55
+|St|                      5
+trace representation      Tr(omega*x^21+x^49)
+omega                     alpha^2+alpha^3+alpha^5+alpha^6+alpha^7
+```
+
+### Coset Enumerator for Tr_11(x^7)
+
+Section *Discussion* reports the coset enumerator of `Tr_11(x^7)` as an m=11
+example of the quotient method from Section *Coset Weight Enumerators*.
+`exp/enumerator_tr11x7.cpp` performs that computation over
+`GF(2)[z]/(z^11+z^2+1)`.
+
+Compile and run:
+
+```bash
+g++ -std=c++20 -O3 -DNDEBUG -pthread -I src -I third_party exp/enumerator_tr11x7.cpp -o bin/enumerator_tr11x7
+bin/enumerator_tr11x7 --threads 48
+```
+
+A 48-thread run printed:
+
+```text
+Started enumerating f(x)+RM(2,11) for f(x)=Tr_11(x^7).
+Computed in 2596 seconds.
+
+w     A_w
+----  --------------------
+ 856  1284096
+ 864  51589120
+ 872  1224103936
+ 880  19001606144
+ 888  218044321792
+ 896  1982554382336
+ 904  14915333672960
+ 912  95413956870144
+ 920  527444203173888
+ 928  2543802909159424
+ 936  10763686864009216
+ 944  40082413949681664
+ 952  131568511236816896
+ 960  380951601526177792
+ 968  973242244411277312
+ 976  2193951433168912384
+ 984  4363972487604449280
+ 992  7659225647446056960
+1000  11861788922022014976
+1008  16210844216987025408
+1016  19551609716473978880
+1024  20811583231735283712
+```
+
+### MacWilliams Checks
+
+`tests/test_macwilliams.py` repeats the MacWilliams consistency check from
+Section *Coset Weight Enumerators* for `data/enumerator_rm3_10.txt` and
+`data/enumerator_rm3_11.txt`. It verifies nonnegative integral dual
+coefficients, `B_1=...=B_15=0`, and the predicted value of `B_16`.
+
+Run from the repository root:
+
+```bash
+python tests/test_macwilliams.py
+```
+
+Expected output:
+
+```text
+code      dual      first nonzero B_w    expected             status
+--------  --------  -------------------  -------------------  ------
+RM(3,10)  RM(6,10)  B_16 = 3439615168    B_16 = 3439615168    OK
+RM(3,11)  RM(7,11)  B_16 = 110880192896  B_16 = 110880192896  OK
+```
 
 ## Citation
 
@@ -167,7 +332,6 @@ If you use this work in research, please cite one of the following BibTeX entrie
   url           = {https://arxiv.org/abs/2607.02365}
 }
 ```
-
 ```bibtex
 @misc{khoruzhii2026cbcf,
   author        = {Kirill Khoruzhii and Patrick Gel{\ss} and Sebastian Pokutta},

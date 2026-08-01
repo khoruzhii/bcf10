@@ -1,10 +1,7 @@
 // bfs10.cpp -- rank-stratified BFS for Boolean cubic forms in 10 variables.
 //
-// This file is primarily a reference/inspection driver showing the same BFS
-// organization as exp/bfs9.cpp at the full BCF(10) scale.  A direct full run is
-// expected to be very long; practical production runs should split the work
-// across ranks, frontiers, machines, or checkpointed shards instead of relying
-// on one monolithic process.
+// This is the m=10 counterpart of exp/bfs9.cpp. A full run is long and should
+// be partitioned across frontiers or machines.
 //
 // The program uses the 10-variable catalogue invariant from src/invariant.h.
 // It writes completed BFS layers to the fixed working directory data/bfs10/.
@@ -20,7 +17,7 @@
 //   bfs10 --continue -r 5 resume and stop after layer 5
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/bfs10.cpp -o bin/bfs10.exe
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/bfs10.cpp -o bin/bfs10
 
 #include "CLI11.hpp"
 #include "cnpy.h"

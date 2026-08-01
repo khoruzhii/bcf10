@@ -1,10 +1,10 @@
-// test_invariant.cpp -- smoke tests and small benchmarks for src/invariant.h.
+// test_invariant.cpp -- invariance, separation, and timing tests for invariant.h.
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -Isrc -Ithird_party tests/test_invariant.cpp -o test_invariant
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party tests/test_invariant.cpp -o bin/test_invariant
 //
 // Default run:
-//   test_invariant
+//   bin/test_invariant
 
 #include "CLI11.hpp"
 #include "fmt.h"

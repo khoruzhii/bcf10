@@ -1,13 +1,11 @@
 // gi.cpp -- graph-isomorphism experiments for the BCF10 catalogue.
 //
-// This is a compact example of using third_party/gi.h as a certification tool
-// around the BCF10 invariant.  For each pair below we compare the
-// orthogonality graphs G_f and the colored incidence graphs B_f.  When two GI
-// hashes match, the code also constructs and checks an explicit graph
-// isomorphism through canonical labels.
+// Compares the orthogonality graphs G_f and colored incidence graphs B_f for
+// the pairs below. When canonical hashes match, the code constructs and checks
+// a graph isomorphism.
 //
 // Compile from the repository root:
-//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/gi.cpp -o bin/gi.exe
+//   g++ -std=c++20 -O3 -pthread -I src -I third_party exp/gi.cpp -o bin/gi
 
 #include "fmt.h"
 #include "gi.h"
