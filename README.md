@@ -347,6 +347,15 @@ It proves rank bₚ ≥ 10 for every homogeneous p of degree m-4 within few seco
 
 [lb_lvl6.cpp](exp/lb_lvl6.cpp) applies the same framework to the m=9 form represented by the cubic complement F+x₇x₈x₉ (corresponding to catalog #53). Proving the stronger bound rank bₚ ≥ 12 requires a more careful treatment of the remaining Aₚ low-rank branches, using symmetry reduction and polynomial identities for the cases not closed by linear Gaussian elimination. The complete single-threaded computation verifies rank bₚ ≥ 12 for every homogeneous p of degree 5 in under two minutes. Since dim V=10, this gives n ≥ 2 dim V+rank bₚ ≥ 32. Together with the known upper bound 32, this proves ρ(RM(5,9),RM(6,9))=32.
 
+### Classification of Cubic Bent Functions in Ten Variables
+
+Using the classification of RM*(3,10), we determine which cubic parts c admit a completion q ∈ RM(2,10) such that c+q is bent. We give a complete classification of cubic bent functions in ten variables up to extended-affine (EA) equivalence.
+
+- [data/cubic_bent.txt](data/cubic_bent.txt) lists all 165 EA orbits, with a representative, EA stabilizer order `|St|`, cubic-part orbit number `cubic #` in the BCF10 catalog, and membership in the completed Maiorana--McFarland class (`MM=1` inside, `MM=0` outside).
+- [data/cubic_bent_nonmm_homogeneous.txt](data/cubic_bent_nonmm_homogeneous.txt) gives homogeneous cubic representatives for all 32 orbits outside that class. The `#` column refers to the same orbit in `cubic_bent.txt`.
+
+Both files are grouped by the natural dimension `m` of the cubic part. Monomials are written as `012` for `x0*x1*x2` and `01` for `x0*x1`, with `+` denoting addition over GF(2). Affine terms are omitted.
+
 ## Citation
 
 If you use this work in research, please cite one of the following BibTeX entries.
